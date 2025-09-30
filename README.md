@@ -52,8 +52,28 @@ The Mailhog web UI will be available at [http://localhost:8025](http://localhost
 
 ## Setup Scripts
 
-The `docker/` directory contains setup scripts (`setup_redmine_dev.sh` and `setup_redmine_tests.sh`) that can be used to automate the configuration of your development and test environments. These scripts are mounted at `/docker` inside the `redmine` container. You can execute them by running:
+The `docker/` directory contains scripts to help configure the environment. They are mounted at `/docker` inside the `redmine` container.
+
+### Development Setup
+
+To populate the development environment with initial data (users, projects, etc.), run the following command after starting the container:
 
 ```bash
 docker compose exec redmine /docker/setup_redmine_dev.sh
+```
+
+### Test Setup
+
+To prepare the environment for running plugin tests, you need to install the necessary gems and set up the test database. Run the following script:
+
+```bash
+docker compose exec redmine /docker/setup_redmine_tests.sh
+```
+
+## Running Plugin Tests
+
+Once you have set up the test environment, you can run the tests for a specific plugin. For example, to run the tests for `my_plugin`:
+
+```bash
+docker compose exec redmine bundle exec rake redmine:plugins:test NAME=my_plugin
 ```
