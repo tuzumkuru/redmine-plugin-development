@@ -7,3 +7,13 @@ plugins/*
 # Docker volumes
 docker/vol/*
 !docker/vol/.gitkeep
+
+# General
+.DS_Store
+*~
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.sublime-workspace
