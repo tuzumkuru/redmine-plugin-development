@@ -5,36 +5,55 @@ This repository provides a Docker-based development environment for creating Red
 ## Prerequisites
 
 - Docker
-- Docker Compose
+- Docker Compose (v2)
 
 ## Getting Started
 
-1. **Clone this repository:**
-   ```bash
-   git clone <this-repo-url> my-plugin-project
-   cd my-plugin-project
-   ```
+1.  **Clone this repository:**
+    ```bash
+    git clone <this-repo-url> my-plugin-project
+    cd my-plugin-project
+    ```
 
-2. **Navigate to the `plugins` directory:**
-   ```bash
-   cd plugins
-   ```
+2.  **Start the Redmine environment:**
+    Before creating a plugin, the Redmine container must be running.
+    ```bash
+    docker compose up -d
+    ```
 
-3. **Clone your plugin's repository:**
-   ```bash
-   git clone <your-plugin-repo-url>
-   ```
+3.  **Create a new plugin:**
+    Use the following command to generate a new plugin skeleton. Replace `my_plugin` with the desired name for your plugin (e.g., `redmine_polls`).
+    ```bash
+    docker compose exec redmine bundle exec rails generate redmine_plugin my_plugin
+    ```
+    This will create a new directory `./plugins/my_plugin` with the basic plugin structure.
 
-4. **Start the Redmine environment:**
-   ```bash
-   cd ..
-   docker compose up -d
-   ```
+4.  **Develop your plugin:**
+    Now you can start developing your plugin by editing the files in the `./plugins/my_plugin` directory.
 
-5. **Access Redmine:**
-   - Redmine will be available at [http://localhost:3000](http://localhost:3000).
-   - The default admin credentials are `admin` / `admin`.
+5.  **Access Redmine:**
+    - Redmine is available at [http://localhost:3000](http://localhost:3000).
+    - The default admin credentials are `admin` / `admin`. You will be prompted to change this on your first login.
 
-6. **Mailhog:**
-   - A Mailhog instance is included for testing email functionality.
-   - The Mailhog web UI is at [http://localhost:8025](http://localhost:8025).
+## Email Testing (Optional)
+
+This environment includes an optional Mailhog service for testing email functionality. To enable it, use the `mail` profile when starting the services:
+
+```bash
+docker compose --profile mail up -d
+```
+
+The Mailhog web UI will be available at [http://localhost:8025](http://localhost:8_025).
+
+## Directory Structure
+
+-   `docker/`: Contains the configuration and setup files for the Docker environment.
+-   `plugins/`: Your Redmine plugins go here. This directory is mounted into the Redmine container.
+
+## Setup Scripts
+
+The `docker/` directory contains setup scripts (`setup_redmine_dev.sh` and `setup_redmine_tests.sh`) that can be used to automate the configuration of your development and test environments. These scripts are mounted at `/docker` inside the `redmine` container. You can execute them by running:
+
+```bash
+docker compose exec redmine /docker/setup_redmine_dev.sh
+```

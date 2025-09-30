@@ -18,12 +18,12 @@ services:
       REDMINE_PLUGINS_MIGRATE: "true"
     depends_on:
       - db
-      - mailhog
     volumes:
-      - ./docker/vol/redmine_data:/usr/src/redmine/files
+      - ./docker/vol/redmine_files:/usr/src/redmine/files
       - ./plugins:/usr/src/redmine/plugins
       - ./docker/config/configuration.yml:/usr/src/redmine/config/configuration.yml
       - ./docker/config/database.yml:/usr/src/redmine/config/database.yml
+      - ./docker:/docker
 
   mailhog:
     image: mailhog/mailhog:latest
@@ -33,3 +33,5 @@ services:
     ports:
       - "1025:1025"  # SMTP
       - "8025:8025"  # Web UI
+    profiles:
+      - mail
